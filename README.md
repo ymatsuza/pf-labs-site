@@ -21,10 +21,27 @@ PATHFINDER LABS合同会社 コーポレートサイト（https://pf-labs.org）
 | `404.html` | 404（`noindex`） |
 | `assets/css/style.css` | 全ページ共通スタイル |
 | `assets/brand/logo-original.jpeg` | 受領した元ロゴ（サイトからは参照しない） |
-| `images/` | ロゴ各サイズ・OGP・favicon |
+| `assets/brand/logo-mark*.svg` | シンボルのベクタ版（印刷・大判・単色用。下記参照） |
+| `images/` | ロゴ各サイズ・OGP・favicon（Web はこちらを使う） |
 | `CNAME` | Pages のカスタムドメイン設定（`pf-labs.org`） |
 | `.nojekyll` | Jekyll 処理の無効化 |
 | `robots.txt` / `sitemap.xml` | クローラ向け |
+
+## ロゴの使い分け
+
+| 用途 | 使うファイル |
+| --- | --- |
+| Web（サイト本体・OGP・favicon） | `images/` の PNG |
+| 名刺・小サイズ印刷 | `images/logo.png`（529px = 350dpi で 38mm 幅相当。名刺のロゴは 25〜35mm なので足りる） |
+| 看板・のぼり・大判 | `assets/brand/logo-mark.svg` |
+| 単色運用（社判・白黒 FAX・刻印） | `assets/brand/logo-mark-mono.svg` |
+| 濃色背景への白抜き | `assets/brand/logo-mark-white.svg` |
+
+SVG は受領した元ロゴ（3D ベベル＋ドロップシャドウ）を**フラット化して手で描き直したもの**で、トレースではない。シルエットと配色は合わせてあるが、立体的な陰影は再現していない。元ロゴと SVG を同一媒体に並べない。
+
+`logo-mark-mono.svg` は `fill="currentColor"`。単体で開くと黒、HTML にインラインで貼れば親の `color` に追従する。
+
+ワードマーク（"PATHFINDER LABS" の文字）はベクタ化していない。書体を特定できていないため、必要になったら書体同定か手描きが要る。
 
 ヘッダーとフッターは 7 ファイルに重複して書いてある。テンプレートエンジンを持たないことを優先した結果なので、**ナビやフッターを変えるときは全 HTML を横断して直す**。
 
