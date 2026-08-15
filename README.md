@@ -66,6 +66,8 @@ public で作成し、`main` に push する。
 
 **登記完了（2026年9月1日）より前に切り替えない。** 設立日前に会社概要ページが公開状態になるのを避けるため、DNS の切り替えは登記後に行う。
 
+レジストラは **Squarespace Domains II LLC**（https://domains.squarespace.com）。ネームサーバーは `nsc1`〜`nsc4.squarespacedns.com` なので、レコードは Squarespace の DNS 設定画面で追加する。切り替え前は Squarespace のパーキング用 A レコード（`198.185.159.144/145`, `198.49.23.144/145`）が引かれる。
+
 Apex ドメイン（`pf-labs.org`）に A レコード 4 本:
 
 | Type | Name | Value |
@@ -79,9 +81,9 @@ Apex ドメイン（`pf-labs.org`）に A レコード 4 本:
 
 | Type | Name | Value |
 | --- | --- | --- |
-| CNAME | `www` | `<GitHubユーザー名>.github.io.` |
+| CNAME | `www` | `ymatsuza.github.io.` |
 
-`<GitHubユーザー名>` は実際のアカウント名に置き換える。IPv6 も設定する場合は GitHub Pages のドキュメントにある AAAA レコード（`2606:50c0:8000::153` 他 3 本）を追加する。
+IPv6 も設定する場合は GitHub Pages のドキュメントにある AAAA レコード（`2606:50c0:8000::153` 他 3 本）を追加する。
 
 ### 4. 確認
 
