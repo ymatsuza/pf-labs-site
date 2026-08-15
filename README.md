@@ -22,6 +22,7 @@ PATHFINDER LABS合同会社 コーポレートサイト（https://pf-labs.org）
 | `assets/css/style.css` | 全ページ共通スタイル |
 | `assets/brand/logo-original.jpeg` | 受領した元ロゴ（サイトからは参照しない） |
 | `assets/brand/logo-mark*.svg` | シンボルのベクタ版（印刷・大判・単色用。下記参照） |
+| `assets/brand/logo-mark*.jpg` | 同上の JPEG 書き出し（3000px・350dpi）。SVG 不可の相手向け |
 | `images/` | ロゴ各サイズ・OGP・favicon（Web はこちらを使う） |
 | `CNAME` | Pages のカスタムドメイン設定（`pf-labs.org`） |
 | `.nojekyll` | Jekyll 処理の無効化 |
@@ -40,6 +41,13 @@ PATHFINDER LABS合同会社 コーポレートサイト（https://pf-labs.org）
 SVG は受領した元ロゴ（3D ベベル＋ドロップシャドウ）を**フラット化して手で描き直したもの**で、トレースではない。シルエットと配色は合わせてあるが、立体的な陰影は再現していない。元ロゴと SVG を同一媒体に並べない。
 
 `logo-mark-mono.svg` は `fill="currentColor"`。単体で開くと黒、HTML にインラインで貼れば親の `color` に追従する。
+
+**SVG を受け付けない相手向けに JPEG も同梱**（`logo-mark.jpg` / `logo-mark-mono.jpg` / `logo-mark-white.jpg`）。いずれも 3000×2053px・350dpi 相当（217mm 幅）・品質 95・クロマサブサンプリングなし。JPEG は透過を持てないため背景は塗り込みで、カラーと単色は白、白抜き版はネイビー `#0d3b6f` 固定。**背景を選べる必要がある場合は SVG を渡すこと。** 別サイズが要るときは SVG から作り直す:
+
+```bash
+rsvg-convert -w 3000 assets/brand/logo-mark.svg -o /tmp/mark.png
+# → PNG を白背景で合成して JPEG 保存（透過を残すなら PNG のまま渡す）
+```
 
 ワードマーク（"PATHFINDER LABS" の文字）はベクタ化していない。書体を特定できていないため、必要になったら書体同定か手描きが要る。
 
