@@ -23,6 +23,7 @@ PATHFINDER LABS合同会社 コーポレートサイト（https://pf-labs.org）
 | `assets/brand/logo-original.jpeg` | 受領した元ロゴ（サイトからは参照しない） |
 | `assets/brand/logo-mark*.svg` | シンボルのベクタ版（印刷・大判・単色用。下記参照） |
 | `assets/brand/logo-mark*.jpg` | 同上の JPEG 書き出し（3000px・350dpi）。SVG 不可の相手向け |
+| `assets/brand/icon-square*` | 正方形アイコン（512×512 SVG ＋ 128/256/512 PNG ＋ JPEG） |
 | `images/` | ロゴ各サイズ・OGP・favicon（Web はこちらを使う） |
 | `CNAME` | Pages のカスタムドメイン設定（`pf-labs.org`） |
 | `.nojekyll` | Jekyll 処理の無効化 |
@@ -37,6 +38,7 @@ PATHFINDER LABS合同会社 コーポレートサイト（https://pf-labs.org）
 | 看板・のぼり・大判 | `assets/brand/logo-mark.svg` |
 | 単色運用（社判・白黒 FAX・刻印） | `assets/brand/logo-mark-mono.svg` |
 | 濃色背景への白抜き | `assets/brand/logo-mark-white.svg` |
+| 正方形アイコン（Slack / GitHub / SNS のアバター等） | `assets/brand/icon-square-navy.svg`（推奨）/ `icon-square.svg` |
 
 SVG は受領した元ロゴ（3D ベベル＋ドロップシャドウ）を**フラット化して手で描き直したもの**で、トレースではない。シルエットと配色は合わせてあるが、立体的な陰影は再現していない。元ロゴと SVG を同一媒体に並べない。
 
@@ -47,6 +49,23 @@ SVG は受領した元ロゴ（3D ベベル＋ドロップシャドウ）を**�
 ```bash
 rsvg-convert -w 3000 assets/brand/logo-mark.svg -o /tmp/mark.png
 # → PNG を白背景で合成して JPEG 保存（透過を残すなら PNG のまま渡す）
+```
+
+### 正方形アイコン
+
+シンボルは横長（アスペクト 1.46）なので、正方形に収めると上下に余白が出る。左右 10% マージンで中央配置した 512×512 の SVG を用意してある。
+
+| ファイル | 内容 |
+| --- | --- |
+| `icon-square-navy.svg` | ネイビー `#0d3b6f` 背景に白抜き。**小サイズで最も読める。アバター用途はこちら** |
+| `icon-square.svg` | 背景透過・グラデーション版 |
+| `icon-square{,-navy}-128.png` / `-256.png` / `-512.png` | 上記の PNG 書き出し（背景透過あり） |
+| `icon-square{,-navy}.jpg` | 512px の JPEG（白背景で塗り込み） |
+
+別サイズは SVG から作る:
+
+```bash
+rsvg-convert -w 64 -h 64 assets/brand/icon-square-navy.svg -o icon-64.png
 ```
 
 ワードマーク（"PATHFINDER LABS" の文字）はベクタ化していない。書体を特定できていないため、必要になったら書体同定か手描きが要る。
