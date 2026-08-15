@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>お問い合わせ | PATHFINDER LABS合同会社</title>
+<meta name="description" content="PATHFINDER LABS合同会社へのお問い合わせ。開発のご相談・お見積りのご依頼はメールで承ります。3営業日以内に返信します。">
+<link rel="canonical" href="https://pf-labs.org/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PATHFINDER LABS合同会社">
+<meta property="og:title" content="お問い合わせ | PATHFINDER LABS合同会社">
+<meta property="og:description" content="開発のご相談・お見積りのご依頼はメールで承ります。">
+<meta property="og:url" content="https://pf-labs.org/contact.html">
+<meta property="og:image" content="https://pf-labs.org/images/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<a class="skip-link" href="#main">本文へスキップ</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">
+      <img src="/images/logo-mark.png" width="45" height="32" alt="PATHFINDER LABS合同会社">
+      <span class="brand-name">PATHFINDER LABS<span class="brand-suffix">合同会社</span></span>
+    </a>
+    <nav class="site-nav" aria-label="メインナビゲーション">
+      <ul>
+        <li><a href="/services.html">事業内容</a></li>
+        <li><a href="/track-record.html">経歴・実績</a></li>
+        <li><a href="/company.html">会社概要</a></li>
+        <li><a href="/contact.html" aria-current="page">お問い合わせ</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="page-head">
+    <div class="container">
+      <h1>お問い合わせ</h1>
+      <p>開発のご相談、お見積りのご依頼、その他のお問い合わせは、以下のメールアドレスまでご連絡ください。</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <h2>メールでのお問い合わせ</h2>
+      <p class="mail-slot" id="mail-slot"><span class="mail-fallback">matsuzaki [at] pf-labs.org</span></p>
+      <p>3営業日以内に返信します。返信がない場合は、迷惑メールフォルダをご確認のうえ、お手数ですが再度ご連絡ください。</p>
+
+      <h3>ご連絡時にお知らせいただきたいこと</h3>
+      <ul class="lead-list">
+        <li>貴社名・ご担当者名</li>
+        <li>ご相談の概要（実現したいこと、お困りごと）</li>
+        <li>想定される時期・ご予算感（決まっていない場合は不要です）</li>
+      </ul>
+      <p>ご相談内容が固まっていない段階でも構いません。まずはお気軽にご連絡ください。</p>
+
+      <p class="note">お問い合わせで受領した個人情報の取り扱いについては、<a href="/privacy-policy.html">プライバシーポリシー</a>をご確認ください。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-inner">
+      <img class="footer-logo" src="/images/logo.png" width="130" height="107" alt="">
+      <div class="footer-info">
+        <p class="footer-name">PATHFINDER LABS合同会社</p>
+        <p>〒300-2635 茨城県つくば市東光台3-21-7</p>
+        <ul class="footer-links">
+          <li><a href="/services.html">事業内容</a></li>
+          <li><a href="/track-record.html">経歴・実績</a></li>
+          <li><a href="/company.html">会社概要</a></li>
+          <li><a href="/contact.html">お問い合わせ</a></li>
+          <li><a href="/privacy-policy.html">プライバシーポリシー</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 PATHFINDER LABS LLC</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var slot = document.getElementById('mail-slot');
+  if (!slot) { return; }
+  var addr = 'matsuzaki' + String.fromCharCode(64) + 'pf-labs.org';
+  var link = document.createElement('a');
+  link.href = 'mailto:' + addr;
+  link.className = 'mail-address';
+  link.textContent = addr;
+  slot.textContent = '';
+  slot.appendChild(link);
+})();
+</script>
+
+</body>
+</html>

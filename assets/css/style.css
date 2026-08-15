@@ -1,0 +1,522 @@
+@charset "UTF-8";
+
+/* ==========================================================================
+   PATHFINDER LABS合同会社 コーポレートサイト
+   白背景固定。prefers-color-scheme による分岐は意図的に持たない。
+   ========================================================================== */
+
+:root {
+  --bg: #ffffff;
+  --text: #1f2933;
+  --accent: #0d3b6f;
+  --sub-accent: #e8903a;
+  --rule: #e4e7eb;
+  --muted: #616e7c;
+  --surface: #f7f9fb;
+
+  --container: 1000px;
+  --gutter: 24px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Hiragino Kaku Gothic ProN",
+    "Noto Sans JP", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip-link:focus {
+  left: var(--gutter);
+  top: 8px;
+  z-index: 10;
+  padding: 8px 16px;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------- ヘッダー */
+
+.site-header {
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 72px;
+  padding-block: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.brand img {
+  display: block;
+  flex: none;
+}
+
+.brand-name {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+}
+
+.brand-suffix {
+  font-size: 13px;
+  font-weight: 500;
+  margin-left: 2px;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--text);
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.site-nav a:hover {
+  color: var(--accent);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--accent);
+  border-bottom-color: var(--sub-accent);
+}
+
+/* ------------------------------------------------------------------ 本文 */
+
+main {
+  display: block;
+}
+
+.hero {
+  padding-block: 80px 72px;
+  border-bottom: 1px solid var(--rule);
+  text-align: center;
+}
+
+.hero-logo {
+  width: 220px;
+  height: auto;
+  margin-bottom: 32px;
+}
+
+.hero h1 {
+  margin: 0 0 20px;
+  color: var(--accent);
+  font-size: 28px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.hero-lead {
+  max-width: 40em;
+  margin: 0 auto;
+  color: var(--muted);
+  font-size: 17px;
+}
+
+.page-head {
+  padding-block: 56px 40px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.page-head h1 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 26px;
+  line-height: 1.5;
+}
+
+.page-head p {
+  max-width: 46em;
+  margin: 16px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.section {
+  padding-block: 56px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.section:last-of-type {
+  border-bottom: none;
+}
+
+.section h2 {
+  margin: 0 0 8px;
+  color: var(--accent);
+  font-size: 21px;
+  line-height: 1.5;
+}
+
+.section h2::after {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 2px;
+  margin-top: 12px;
+  background: var(--sub-accent);
+}
+
+.section h3 {
+  margin: 32px 0 8px;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.section > p:first-of-type {
+  margin-top: 24px;
+}
+
+p {
+  margin: 0 0 1.2em;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+.more-link {
+  margin-top: 32px;
+}
+
+.note {
+  padding: 20px 24px;
+  border-left: 3px solid var(--rule);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.lead-list {
+  margin: 0;
+  padding-left: 1.4em;
+}
+
+.lead-list li {
+  margin-bottom: 8px;
+}
+
+/* ------------------------------------------------------------- カード列 */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.card {
+  padding: 28px 24px;
+  border: 1px solid var(--rule);
+}
+
+.card h3 {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 17px;
+}
+
+.card p {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------------------ 表 */
+
+.data-table {
+  width: 100%;
+  margin-top: 32px;
+  border-collapse: collapse;
+  font-size: 15px;
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.data-table thead th {
+  border-bottom: 2px solid var(--accent);
+  color: var(--accent);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.data-table tbody th {
+  width: 10em;
+  color: var(--muted);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.table-scroll .data-table {
+  min-width: 640px;
+}
+
+/* --------------------------------------------------------- スキル一覧 */
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 15px;
+}
+
+.skill-grid li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.skill-grid .years {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- CTA */
+
+.cta {
+  padding-block: 64px;
+  background: var(--surface);
+  text-align: center;
+}
+
+.cta h2 {
+  margin: 0 0 12px;
+  color: var(--accent);
+  font-size: 21px;
+}
+
+.cta p {
+  margin: 0 0 28px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 40px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: #0a2e57;
+}
+
+/* ------------------------------------------------------------ メール */
+
+.mail-slot {
+  margin: 24px 0 8px;
+  font-size: 20px;
+}
+
+.mail-address {
+  color: var(--accent);
+  font-weight: 700;
+  word-break: break-all;
+}
+
+.mail-fallback {
+  font-weight: 700;
+}
+
+/* -------------------------------------------------------------- フッター */
+
+.site-footer {
+  border-top: 1px solid var(--rule);
+  padding-block: 48px 24px;
+  font-size: 14px;
+}
+
+.footer-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.footer-logo {
+  width: 130px;
+  height: auto;
+  flex: none;
+}
+
+.footer-name {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.footer-info p {
+  margin: 0 0 4px;
+  color: var(--muted);
+}
+
+.footer-links {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+
+.copyright {
+  margin: 40px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* -------------------------------------------------------------- 404 */
+
+.notfound {
+  padding-block: 96px;
+  text-align: center;
+}
+
+.notfound h1 {
+  margin: 0 0 16px;
+  color: var(--accent);
+  font-size: 26px;
+}
+
+.notfound p {
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------- レスポンシブ */
+
+@media (max-width: 768px) {
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .site-nav ul {
+    gap: 4px 20px;
+  }
+
+  .hero {
+    padding-block: 56px 48px;
+  }
+
+  .hero-logo {
+    width: 170px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: 22px;
+  }
+
+  .page-head h1 {
+    font-size: 22px;
+  }
+
+  .section {
+    padding-block: 44px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .data-table tbody th {
+    width: auto;
+    white-space: normal;
+  }
+
+  .footer-inner {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .mail-slot {
+    font-size: 17px;
+  }
+}

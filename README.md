@@ -1,0 +1,101 @@
+# pf-labs-site
+
+PATHFINDER LABS合同会社 コーポレートサイト（https://pf-labs.org）のソース。
+
+- 静的 HTML のみ。ビルドステップなし、依存パッケージなし
+- ホスティングは GitHub Pages
+- アクセス解析・Cookie・問い合わせフォームは使わない（問い合わせは mailto 直リンクのみ）
+
+設計の根拠は [`docs/superpowers/specs/2026-08-15-pf-labs-corporate-site-design.md`](docs/superpowers/specs/2026-08-15-pf-labs-corporate-site-design.md) を正とする。
+
+## ファイル構成
+
+| パス | 内容 |
+| --- | --- |
+| `index.html` | トップ |
+| `services.html` | 事業内容 |
+| `track-record.html` | 経歴・実績 |
+| `company.html` | 会社概要 |
+| `contact.html` | お問い合わせ |
+| `privacy-policy.html` | プライバシーポリシー |
+| `404.html` | 404（`noindex`） |
+| `assets/css/style.css` | 全ページ共通スタイル |
+| `assets/brand/logo-original.jpeg` | 受領した元ロゴ（サイトからは参照しない） |
+| `images/` | ロゴ各サイズ・OGP・favicon |
+| `CNAME` | Pages のカスタムドメイン設定（`pf-labs.org`） |
+| `.nojekyll` | Jekyll 処理の無効化 |
+| `robots.txt` / `sitemap.xml` | クローラ向け |
+
+ヘッダーとフッターは 7 ファイルに重複して書いてある。テンプレートエンジンを持たないことを優先した結果なので、**ナビやフッターを変えるときは全 HTML を横断して直す**。
+
+## ローカル確認
+
+```bash
+python3 -m http.server 8000
+# http://localhost:8000/
+```
+
+ルート絶対パス（`/assets/...`）で参照しているため、`file://` で開くと CSS と画像が当たらない。必ず HTTP サーバー経由で確認する。
+
+## 掲載内容のルール（重要）
+
+`track-record.html` は代表社員の職務経歴をもとにしているが、守秘義務があるため以下は**書かない**。
+
+1. 取引先・過去の勤務先の企業名
+2. 受託した研究事業の固有名（事業名・研究機関名）
+3. 取引先の内部数値（コスト実額、セッション数、リポジトリ数、レビュー指標、脆弱性の具体的な検出内容など）
+
+実名掲載は**各社から書面で許諾を得た場合のみ**。追記・修正時は仕様書 §4.3 を必ず読むこと。
+
+## 公開手順
+
+### 1. GitHub リポジトリを作る
+
+public で作成し、`main` に push する。
+
+### 2. GitHub Pages を有効化
+
+リポジトリの Settings → Pages で以下を設定する。
+
+- Source: `Deploy from a branch`
+- Branch: `main` / `/ (root)`
+- Custom domain: `pf-labs.org`（`CNAME` ファイルがあるので自動で入る）
+- Enforce HTTPS: DNS 伝播後にチェックを入れる
+
+### 3. DNS レコードを設定
+
+**登記完了（2026年9月1日）より前に切り替えない。** 設立日前に会社概要ページが公開状態になるのを避けるため、DNS の切り替えは登記後に行う。
+
+Apex ドメイン（`pf-labs.org`）に A レコード 4 本:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+
+`www` サブドメインに CNAME 1 本:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| CNAME | `www` | `<GitHubユーザー名>.github.io.` |
+
+`<GitHubユーザー名>` は実際のアカウント名に置き換える。IPv6 も設定する場合は GitHub Pages のドキュメントにある AAAA レコード（`2606:50c0:8000::153` 他 3 本）を追加する。
+
+### 4. 確認
+
+```bash
+dig +short pf-labs.org
+dig +short www.pf-labs.org
+curl -sI https://pf-labs.org/ | head -1
+```
+
+証明書の発行に時間がかかるため、`Enforce HTTPS` は A レコードが引けるようになってから有効化する。
+
+## 更新時のチェック
+
+- [ ] ナビ・フッターを変えたら 7 ファイル全部に反映したか
+- [ ] 新規ページを足したら `sitemap.xml` に追加したか（`404.html` は除く）
+- [ ] `canonical` / OGP の URL をコピー元のまま放置していないか
+- [ ] 掲載内容のルールに触れていないか
