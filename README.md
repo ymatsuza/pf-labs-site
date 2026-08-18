@@ -108,9 +108,37 @@ public で作成し、`main` に push する。
 
 ### 3. DNS レコードを設定
 
-**登記完了（2026年9月1日）より前に切り替えない。** 設立日前に会社概要ページが公開状態になるのを避けるため、DNS の切り替えは登記後に行う。
+**2026-08-18 実施済み。** 当初は登記完了（2026年9月1日）より前に切り替えない方針だったが、前倒しで切り替えた。以下は実施した内容の記録であり、再設定や別ドメインへの移行時の手順として使える。
 
-レジストラは **Squarespace Domains II LLC**（https://domains.squarespace.com）。ネームサーバーは `nsc1`〜`nsc4.squarespacedns.com` なので、レコードは Squarespace の DNS 設定画面で追加する。切り替え前は Squarespace のパーキング用 A レコード（`198.185.159.144/145`, `198.49.23.144/145`）が引かれる。
+レジストラは **Squarespace Domains II LLC**（https://domains.squarespace.com）。ネームサーバーは `nsc1`〜`nsc4.squarespacedns.com` なので、レコードは Squarespace の DNS 設定画面（ドメイン → DNS）で操作する。
+
+なお DNS 設定画面には「このドメインは Google Workspace によって管理されます」という警告が出るが、これは DNS の管理元が Google に移っているという意味ではない。ネームサーバーは Squarespace のままなので、編集は Squarespace 側で行う。警告は「このドメインで Gmail を使っているのでレコードを壊すとメールが止まる」という注意喚起。
+
+#### 3-1. Squarespace のパーキング用レコードを削除する
+
+「DNSプリセット」の **`Squarespaceの既定値`** ブロックをゴミ箱アイコンで丸ごと削除する。このプリセット 1 つに以下がまとまっている。
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `198.185.159.144` / `198.185.159.145` / `198.49.23.144` / `198.49.23.145` |
+| CNAME | `www` | `ext-sq.squarespace.com` |
+| **HTTPS** | `@` | `alpn="h2,http/1.1" ipv4hint="198.185.159.144,..."` |
+
+**`HTTPS` レコード（DNS type 65 / SVCB）を消し忘れないこと。** これを残したまま A レコードだけ GitHub に向けても、HTTPS RR に対応したブラウザ（Chrome / Safari）は `ipv4hint` を優先するため Squarespace のパーキングページに飛び続ける。`dig +short pf-labs.org TYPE65` が空になることで確認する。
+
+`Squarespace Domain Connect` プリセット（`_domainconnect` CNAME）は無害なので残してよい。
+
+**Gmail 用のレコードは絶対に消さない。** 以下は「カスタム レコード」側の別ブロックにあるので、上記プリセットを削除しても影響しない。削除後に残っていることを目視で確認する。
+
+| Type | Name | Value |
+| --- | --- | --- |
+| MX | `@` | `smtp.google.com`（priority 1） |
+| TXT | `@` | `v=spf1 include:_spf.google.com ~all` |
+| TXT | `google._domainkey` | `v=DKIM1; k=rsa; p=...` |
+
+#### 3-2. GitHub Pages 用のレコードを追加する
+
+「カスタム レコード」の「レコードを追加」から 5 本追加する。
 
 Apex ドメイン（`pf-labs.org`）に A レコード 4 本:
 
@@ -125,19 +153,35 @@ Apex ドメイン（`pf-labs.org`）に A レコード 4 本:
 
 | Type | Name | Value |
 | --- | --- | --- |
-| CNAME | `www` | `ymatsuza.github.io.` |
+| CNAME | `www` | `ymatsuza.github.io` |
+
+A レコードは 4 本すべて入れる。GitHub Pages はこの 4 台を Anycast の冗長構成として案内しているので、1 本だけだとその IP が落ちたときにサイトごと落ちる。
 
 IPv6 も設定する場合は GitHub Pages のドキュメントにある AAAA レコード（`2606:50c0:8000::153` 他 3 本）を追加する。
 
 ### 4. 確認
 
 ```bash
-dig +short pf-labs.org
-dig +short www.pf-labs.org
-curl -sI https://pf-labs.org/ | head -1
+dig +short pf-labs.org A          # 185.199.108-111.153 が 4 本
+dig +short pf-labs.org TYPE65     # 空（Squarespace の HTTPS レコードが消えたか）
+dig +short www.pf-labs.org        # ymatsuza.github.io.
+dig +short pf-labs.org MX         # smtp.google.com（Gmail が生きているか）
+curl -sI http://pf-labs.org/ | grep -i server   # Server: GitHub.com
 ```
 
-証明書の発行に時間がかかるため、`Enforce HTTPS` は A レコードが引けるようになってから有効化する。
+Pages 側の状態は API でも確認できる。
+
+```bash
+gh api repos/ymatsuza/pf-labs-site/pages
+```
+
+`https_certificate.state` が `approved` になれば Let's Encrypt 証明書の発行完了。DNS を向けてから発行までは数分〜1時間程度かかる。発行前は `https://pf-labs.org/` が証明書エラー（`no alternative certificate subject name matches`）になるが異常ではない。
+
+発行後に `Enforce HTTPS` を有効化する。
+
+```bash
+gh api --method PUT repos/ymatsuza/pf-labs-site/pages -F https_enforced=true
+```
 
 ## 更新時のチェック
 
