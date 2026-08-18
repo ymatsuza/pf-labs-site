@@ -49,7 +49,7 @@
   <section class="section">
     <div class="container">
       <h2>メールでのお問い合わせ</h2>
-      <p class="mail-slot" id="mail-slot"><span class="mail-fallback">matsuzaki [at] pf-labs.org</span></p>
+      <p class="mail-slot" id="mail-slot"><span class="mail-fallback">info [at] pf-labs.org</span></p>
       <p>3営業日以内に返信します。返信がない場合は、迷惑メールフォルダをご確認のうえ、お手数ですが再度ご連絡ください。</p>
 
       <h3>ご連絡時にお知らせいただきたいこと</h3>
@@ -90,7 +90,7 @@
 (function () {
   var slot = document.getElementById('mail-slot');
   if (!slot) { return; }
-  var addr = 'matsuzaki' + String.fromCharCode(64) + 'pf-labs.org';
+  var addr = 'info' + String.fromCharCode(64) + 'pf-labs.org';
   var link = document.createElement('a');
   link.href = 'mailto:' + addr;
   link.className = 'mail-address';

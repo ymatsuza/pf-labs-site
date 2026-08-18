@@ -107,7 +107,7 @@ PHP 14年 / JavaScript・TypeScript 14年 / SQL 14年 / bash 14年 / AWS 6年 / 
 | 設立 | 2026年9月1日 |
 | 事業目的 | コンピュータのソフトウェア及びハードウェアの企画、研究、開発、設計、製造、販売、保守、リース、賃貸及び輸出入並びにそれらに関するコンサルティング業務／前号に附帯関連する一切の事業 |
 | 事業年度 | 毎年8月1日から翌年7月31日まで |
-| 連絡先 | matsuzaki@pf-labs.org |
+| 連絡先 | info@pf-labs.org |
 
 郵便番号 300-2635 は 2026-08-15 に松崎さんから提供を受けた値。
 
@@ -115,8 +115,8 @@ PHP 14年 / JavaScript・TypeScript 14年 / SQL 14年 / bash 14年 / AWS 6年 / 
 
 ### 4.5 お問い合わせ (`contact.html`)
 
-- `matsuzaki@pf-labs.org` への mailto 直リンクのみ
-- スパム収集対策として、メールアドレスは HTML に平文で書かず JavaScript で組み立てる。JavaScript 無効環境向けに `matsuzaki [at] pf-labs.org` 形式のフォールバック表記を `<noscript>` で置く
+- `info@pf-labs.org` への mailto 直リンクのみ
+- スパム収集対策として、メールアドレスは HTML に平文で書かず JavaScript で組み立てる。JavaScript 無効環境向けに `info [at] pf-labs.org` 形式のフォールバック表記を `<noscript>` で置く
 - 返信目安（例: 3営業日以内）を明記
 
 ### 4.6 プライバシーポリシー (`privacy-policy.html`)
