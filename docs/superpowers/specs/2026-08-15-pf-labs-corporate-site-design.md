@@ -139,8 +139,14 @@ GA4 の導入（2026-08-20）にともない、Cookie・アクセス解析の記
   - 同意前: `isOutOfRegion: false` / `hasResponse: false` / Cookie ゼロ / dataLayer は `consent default`（`security_storage` 以外 denied）→ `ads_data_redaction true` → `config`
   - 「Allow all」: `method: "explicit"` / `consent update` が全 granted / `ads_data_redaction` が `false` に戻る / `_ga` `_ga_QDCDTLGG50` が生成される
   - 「Deny」: `consent update` が全 denied / `_ga` は生成されず `CookieConsent` のみ
-- ⚠️ **バナーが英語表示のまま**（`userCulture: 'en'`）。`cc.js` を `culture=ja` / `JA` / `ja-JP` 等で取得しても英語が返るため、サイト側のタグ属性（`data-culture`）では解決しない。Cookiebot 管理画面でバナーテキストの日本語を有効化する必要がある（未対応）
-- ⚠️ **Territory 設定がプレミアムトライアル終了後も維持されるかは未確認**（一次情報なし）
+- ⚠️ **バナーが英語表示のまま**（2026-08-20 時点・未解決）。切り分け結果:
+  - `Accept-Language: ja` を送ると `cc.js` は `CookieConsentDialog.userCulture = 'ja'` を返す → 言語の**自動検出は動いている**
+  - にもかかわらず `cc.js` に含まれる文言は全て英語（`'This website uses cookies'` / `Necessary` / `Allow all` など）。日本語文字はファイル中に 0 件
+  - `culture=` パラメータを `de` / `da` / `fr` / `ja` / `zh` / `ko` のいずれで指定しても `userCulture = 'en'` + 英語文言が返る → 日本語固有の問題ではなく、**このドメインに英語のバナー文言しか登録されていない**
+  - よってサイト側のタグ属性（`data-culture`）では解決しない。Cookiebot 管理画面で日本語をバナー言語として追加する必要がある
+  - ドキュメント上の手順は Configuration → Content タブ →「Add language」で言語を追加し、「Default language」で既定言語を指定する（[Cookiebot Support](https://support.cookiebot.com/hc/en-us/articles/360003793394-How-to-set-the-language-of-the-consent-banner-in-the-Cookiebot-Admin) / [cookieinfo.net](https://www.cookieinfo.net/en/knowledge-base/consent-banner-and-declaration-language-settings/) の記述。support.cookiebot.com は Cloudflare のボット防御で直接取得できず検索スニペット経由のため、実画面のラベルは要確認）
+  - ⚠️ **無料プランはバナー言語 1 つのみ**（複数言語はプレミアム機能）。トライアル終了後も日本語を残すなら、日本語を**既定言語**にしておく必要がある
+- ⚠️ **Territory 設定がプレミアムトライアル終了後も維持されるかは未確認**（一次情報なし）。第三者のプラン比較記事では geo-targeting はプレミアム機能とされており、無料プランに落ちた際の挙動（全訪問者表示に戻るのか、`EU and EEA only` 相当に戻るのか）は不明。トライアル終了後に `cc.js` を再取得して `setOutOfRegion` の有無を確認すること
 - GitHub Pages によるホスティングの都合で、アクセス元 IP 等がホスティング事業者側で記録されうる旨
 - 問い合わせ窓口
 
