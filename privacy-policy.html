@@ -97,7 +97,7 @@
       <h2>4. Cookie・アクセス解析</h2>
       <p>当ウェブサイトでは、利用状況の把握とコンテンツ改善のために、Google LLC が提供するアクセス解析ツール「Google アナリティクス」（GA4）を使用しています。同ツールは Cookie を利用して、閲覧されたページ、参照元、ブラウザ・端末の種別、おおよその地域といった情報を収集します。収集される情報は統計的に処理されたもので、氏名・連絡先など個人を特定する情報は含まれません。</p>
       <p>収集された情報の取り扱いは Google LLC の定めによります。詳細は<a href="https://policies.google.com/privacy" target="_blank" rel="noopener">同社のプライバシーポリシー</a>をご確認ください。</p>
-      <p>当ウェブサイトでは、Cookie の利用について同意管理ツール「Cookiebot」（Usercentrics A/S 提供）を使用しています。初回アクセス時に表示されるバナーから、Cookie の利用可否を選択できます。同意をいただくまでは、Google アナリティクスによる Cookie の保存や、Cookie を用いた識別は行われません。同意の内容は、バナーまたは画面上の同意設定からいつでも変更・撤回できます。あわせて、ブラウザの設定で Cookie を無効にする方法や、Google が提供する<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">オプトアウト アドオン</a>もご利用いただけます。</p>
+      <p>当ウェブサイトでは、Cookie の利用について同意管理ツール「Cookiebot」（Usercentrics A/S 提供）を使用しています。初回アクセス時に表示されるバナーから、Cookie の利用可否を選択できます。同意をいただくまでは、Google アナリティクスによる Cookie の保存や、Cookie を用いた識別は行われません。同意の内容は、バナーまたは<a href="#" id="cookiebot-renew">こちらの同意設定</a>からいつでも変更・撤回できます。あわせて、ブラウザの設定で Cookie を無効にする方法や、Google が提供する<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">オプトアウト アドオン</a>もご利用いただけます。</p>
       <p>ただし、当ウェブサイトは GitHub Pages（GitHub, Inc. が提供するホスティングサービス）上で提供しているため、閲覧時のIPアドレス等の通信情報が、同社のサーバー側で記録される場合があります。これらは当社が取得・閲覧できるものではありません。GitHub, Inc. における取り扱いについては、同社のプライバシーステートメントをご確認ください。</p>
     </div>
   </section>
@@ -168,6 +168,16 @@
     <p class="copyright">© 2026 PATHFINDER LABS LLC</p>
   </div>
 </footer>
+
+<!-- Cookie 同意設定の再表示。CookieConsent.renew() は Cookiebot の公開 API -->
+<script data-cookieconsent="ignore">
+  document.getElementById('cookiebot-renew').addEventListener('click', function (e) {
+    e.preventDefault();
+    if (window.CookieConsent && typeof window.CookieConsent.renew === 'function') {
+      window.CookieConsent.renew();
+    }
+  });
+</script>
 
 </body>
 </html>
