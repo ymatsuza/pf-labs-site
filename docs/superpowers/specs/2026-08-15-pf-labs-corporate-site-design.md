@@ -128,8 +128,12 @@ GA4 の導入（2026-08-20）にともない、Cookie・アクセス解析の記
 - 第三者提供: 法令に基づく場合を除き行わない
 - Cookie・アクセス解析: **Google アナリティクス（GA4）を使用**。収集される情報の種類、Google のプライバシーポリシーへのリンク、Cookie 無効化とオプトアウト アドオンによる拒否方法を明記
 - **Cookie 同意バナーは Cookiebot（Usercentrics A/S・CBID `642f187f-9883-4865-abcd-74eedc5e815b`）で導入**（2026-08-20）。スクリプトは全ページの `<head>` 先頭（`<meta viewport>` の直後・他スクリプトより前）に配置
-- ブロッキングは **手動モード**。指定された Cookiebot タグは `async` 付き・`data-blockingmode` なしで、この形では自動ブロッキングが効かない（有効化には `async` を外して `data-blockingmode="auto"` を付ける必要がある／Cookiebot 公式サポート記事で確認）。よって **GA4 のタグ 2 本に `type="text/plain" data-cookieconsent="statistics"` を付与**し、同意取得後に Cookiebot が実行に切り替える構成とした
-- ⚠️ **実ブラウザでの同意前後の発火確認は未実施**（公開後に DevTools の Network で `googletagmanager.com` へのリクエストが同意前に出ないことを要確認）
+- 同意制御は **Google 同意モード v2**（2026-08-20 に手動ブロッキングから変更）。当初は GA4 のタグ 2 本を `type="text/plain" data-cookieconsent="statistics"` でブロックしていたが、この形だと Google 側のタグ検出クローラーが同意しないためタグを認識できず、Search Console / GA の設定画面で「タグが実装されていません」と表示される。実装漏れではないが状態が確認できないため方式を変更した
+- 構成: Cookiebot タグの直後に `gtag('consent', 'default', {...})` を置き、`security_storage` を除く全シグナル（`ad_storage` / `ad_user_data` / `ad_personalization` / `analytics_storage` / `functionality_storage` / `personalization_storage`）を `denied`、`wait_for_update: 500` を指定する。gtag.js は無条件に読み込む
+- 同意取得後の `consent update` は **Cookiebot 側が自動で送る**。`uc.js`（v2.129.0）内の `signalGoogleConsentAPI` が `analytics_storage` を statistics 同意に、広告系 3 種を marketing 同意に、`functionality_storage` / `personalization_storage` を preferences 同意に連動させて `dataLayer.push(["consent","update",...])` する。この処理は `googleConsentModeDisabled` フラグが立っていない限り既定で有効（`uc.js` のソースで直接確認）。したがって管理画面で Google 同意モードを無効化しないこと
+- 同意モード関連のスクリプト 3 本（既定値・gtag.js・config）には `data-cookieconsent="ignore"` を付与する。付けないと Cookiebot がこれらをブロックし、既定値の宣言が届かない
+- 同意前は GA4 が Cookie を書かず、cookieless ping のみを送る。同意後に通常計測へ切り替わる
+- ⚠️ **実ブラウザでの同意前後の挙動確認は未実施**（DevTools の Application で同意前に `_ga` 等の Cookie が作られないこと、Network の `collect` リクエストに `gcs=G100` 系のシグナルが乗ること、同意後に GA4 リアルタイムへ計上されることを要確認）
 - GitHub Pages によるホスティングの都合で、アクセス元 IP 等がホスティング事業者側で記録されうる旨
 - 問い合わせ窓口
 
