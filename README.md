@@ -4,7 +4,8 @@ PATHFINDER LABS合同会社 コーポレートサイト（https://pf-labs.org）
 
 - 静的 HTML のみ。ビルドステップなし、依存パッケージなし
 - ホスティングは GitHub Pages
-- アクセス解析・Cookie・問い合わせフォームは使わない（問い合わせは mailto 直リンクのみ）
+- 問い合わせフォームは使わない（問い合わせは mailto 直リンクのみ）
+- アクセス解析は Google Analytics 4 のみ（`assets/js/analytics.js`。下記「アクセス解析」参照）
 
 設計の根拠は [`docs/superpowers/specs/2026-08-15-pf-labs-corporate-site-design.md`](docs/superpowers/specs/2026-08-15-pf-labs-corporate-site-design.md) を正とする。
 
@@ -20,6 +21,7 @@ PATHFINDER LABS合同会社 コーポレートサイト（https://pf-labs.org）
 | `privacy-policy.html` | プライバシーポリシー |
 | `404.html` | 404（`noindex`） |
 | `assets/css/style.css` | 全ページ共通スタイル |
+| `assets/js/analytics.js` | Google Analytics 4 の読み込み（全ページ共通） |
 | `assets/brand/logo-original.jpeg` | 受領した元ロゴ（サイトからは参照しない） |
 | `assets/brand/logo-mark*.svg` | シンボルのベクタ版（印刷・大判・単色用。下記参照） |
 | `assets/brand/logo-mark*.jpg` | 同上の JPEG 書き出し（3000px・350dpi）。SVG 不可の相手向け |
@@ -28,6 +30,20 @@ PATHFINDER LABS合同会社 コーポレートサイト（https://pf-labs.org）
 | `CNAME` | Pages のカスタムドメイン設定（`pf-labs.org`） |
 | `.nojekyll` | Jekyll 処理の無効化 |
 | `robots.txt` / `sitemap.xml` | クローラ向け |
+
+## アクセス解析
+
+Google Analytics 4（gtag.js）を全ページに入れている。読み込みは `assets/js/analytics.js` に集約し、各ページの `<head>` から `<script src="/assets/js/analytics.js" defer>` で参照する。
+
+測定IDは同ファイル冒頭の `GA_MEASUREMENT_ID` の1箇所だけ。有効化の手順:
+
+1. [Google Analytics](https://analytics.google.com/) でアカウント／プロパティを作成する
+2. プロパティ内に「ウェブ」データストリームを作成し、URL に `https://pf-labs.org` を指定する
+3. 発行された測定ID（`G-` から始まる文字列）を `assets/js/analytics.js` の `GA_MEASUREMENT_ID` に貼り替えてコミットする
+
+`G-XXXXXXXXXX`（プレースホルダ）のままの間は gtag.js を読み込まないので、ID 未設定の状態でデプロイしても計測タグは一切送信されない。`localhost` / `127.0.0.1` / `file://` での閲覧時も同様に読み込まない（ローカル確認がレポートに混ざらないようにするため）。
+
+GA を使う旨・収集する情報・オプトアウト手段は `privacy-policy.html` の「4. Cookie・アクセス解析」に記載している。計測の構成を変えたときはこちらも合わせて更新すること。
 
 ## ロゴの使い分け
 
