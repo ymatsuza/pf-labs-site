@@ -130,10 +130,17 @@ GA4 の導入（2026-08-20）にともない、Cookie・アクセス解析の記
 - **Cookie 同意バナーは Cookiebot（Usercentrics A/S・CBID `642f187f-9883-4865-abcd-74eedc5e815b`）で導入**（2026-08-20）。スクリプトは全ページの `<head>` 先頭（`<meta viewport>` の直後・他スクリプトより前）に配置
 - 同意制御は **Google 同意モード v2**（2026-08-20 に手動ブロッキングから変更）。当初は GA4 のタグ 2 本を `type="text/plain" data-cookieconsent="statistics"` でブロックしていたが、この形だと Google 側のタグ検出クローラーが同意しないためタグを認識できず、Search Console / GA の設定画面で「タグが実装されていません」と表示される。実装漏れではないが状態が確認できないため方式を変更した
 - 構成: Cookiebot タグの直後に `gtag('consent', 'default', {...})` を置き、`security_storage` を除く全シグナル（`ad_storage` / `ad_user_data` / `ad_personalization` / `analytics_storage` / `functionality_storage` / `personalization_storage`）を `denied`、`wait_for_update: 500` を指定する。あわせて `gtag('set','ads_data_redaction',true)` と `gtag('set','url_passthrough',false)` を宣言する（Cookiebot 管理画面「実装 → Google同意モード（GCM）」が提示する公式スニペットに合わせたもの。同意後は Cookiebot が `ads_data_redaction` を `false` に戻す）。gtag.js は無条件に読み込む
-- 同意取得後の `consent update` は **Cookiebot 側が自動で送る**。`uc.js`（v2.129.0）内の `signalGoogleConsentAPI` が `analytics_storage` を statistics 同意に、広告系 3 種を marketing 同意に、`functionality_storage` / `personalization_storage` を preferences 同意に連動させて `dataLayer.push(["consent","update",...])` する。この処理は `googleConsentModeDisabled` フラグが立っていない限り既定で有効（`uc.js` のソースで直接確認）。したがって管理画面で Google 同意モードを無効化しないこと
+- 同意取得後の `consent update` は **Cookiebot 側が自動で送る**。`uc.js`（v2.129.0）内の `signalGoogleConsentAPI` が `analytics_storage` を statistics 同意に、広告系 3 種を marketing 同意に、`functionality_storage` / `personalization_storage` を preferences 同意に連動させて `dataLayer.push(["consent","update",...])` する。この処理は `consentModeDisabled` フラグが立っていない限り既定で有効（`uc.js` のソースで直接確認）。このフラグを立てられるのはタグ属性 `data-consentmode="disabled"` と URL パラメータ `?consentmode=disabled` だけで、管理画面のトグルは存在しない（`uc.js` のソースで確認。当初「管理画面で無効化されていないか確認」と書いていたのは誤りで撤回済み）
 - 同意モード関連のスクリプト 3 本（既定値・gtag.js・config）には `data-cookieconsent="ignore"` を付与する。付けないと Cookiebot がこれらをブロックし、既定値の宣言が届かない
 - 同意前は GA4 が Cookie を書かず、cookieless ping のみを送る。同意後に通常計測へ切り替わる
-- ⚠️ **実ブラウザでの同意前後の挙動確認は未実施**（DevTools の Application で同意前に `_ga` 等の Cookie が作られないこと、Network の `collect` リクエストに `gcs=G100` 系のシグナルが乗ること、同意後に GA4 リアルタイムへ計上されることを要確認）
+- **配信地域（Cookiebot 管理画面 Configuration → Domains → Design タブ → Compliance の `Territory`）は `All visitors`**（2026-08-20 に `EU and EEA only` から変更）。`EU and EEA only` のままだと日本からの訪問者は `setOutOfRegion('JP')` の扱いになり、バナーが出ないまま全カテゴリが「みなし同意（`method: "implied"`）」になる。プライバシーポリシーの記述と矛盾するため変更した
+- 同意ウィジェットは無効なので、同意後に設定を変更する導線をプライバシーポリシー §4 に置く。`CookieConsent.renew()`（Cookiebot の公開 API）を呼ぶリンクで、拒否済み状態からバナーを再表示できることを確認済み
+- ✅ **実ブラウザで同意前後の挙動を確認済み**（2026-08-20・chrome-devtools MCP・Cookie なしの隔離コンテキスト）
+  - 同意前: `isOutOfRegion: false` / `hasResponse: false` / Cookie ゼロ / dataLayer は `consent default`（`security_storage` 以外 denied）→ `ads_data_redaction true` → `config`
+  - 「Allow all」: `method: "explicit"` / `consent update` が全 granted / `ads_data_redaction` が `false` に戻る / `_ga` `_ga_QDCDTLGG50` が生成される
+  - 「Deny」: `consent update` が全 denied / `_ga` は生成されず `CookieConsent` のみ
+- ⚠️ **バナーが英語表示のまま**（`userCulture: 'en'`）。`cc.js` を `culture=ja` / `JA` / `ja-JP` 等で取得しても英語が返るため、サイト側のタグ属性（`data-culture`）では解決しない。Cookiebot 管理画面でバナーテキストの日本語を有効化する必要がある（未対応）
+- ⚠️ **Territory 設定がプレミアムトライアル終了後も維持されるかは未確認**（一次情報なし）
 - GitHub Pages によるホスティングの都合で、アクセス元 IP 等がホスティング事業者側で記録されうる旨
 - 問い合わせ窓口
 
