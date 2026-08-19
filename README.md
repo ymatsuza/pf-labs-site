@@ -4,7 +4,10 @@ PATHFINDER LABS合同会社 コーポレートサイト（https://pf-labs.org）
 
 - 静的 HTML のみ。ビルドステップなし、依存パッケージなし
 - ホスティングは GitHub Pages
-- アクセス解析・Cookie・問い合わせフォームは使わない（問い合わせは mailto 直リンクのみ）
+- 問い合わせフォームは使わない（mailto 直リンクのみ）
+- アクセス解析は Google アナリティクス（GA4・測定 ID `G-QDCDTLGG50`）を全ページの `</head>` 直前に設置（2026-08-20 追加。当初の「解析なし」方針から変更）
+- Cookie 同意管理は Cookiebot（CBID `642f187f-9883-4865-abcd-74eedc5e815b`）。`<head>` 先頭（`<meta viewport>` 直後・他スクリプトより前）に配置する。順序を崩さないこと
+- ブロッキングは手動モード。GA のタグ 2 本には `type="text/plain" data-cookieconsent="statistics"` を付ける。**新しくトラッキング系スクリプトを足すときも同じ属性を付けること**（付け忘れると同意前に発火する）
 
 設計の根拠は [`docs/superpowers/specs/2026-08-15-pf-labs-corporate-site-design.md`](docs/superpowers/specs/2026-08-15-pf-labs-corporate-site-design.md) を正とする。
 

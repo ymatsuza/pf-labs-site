@@ -12,7 +12,7 @@
 ## 2. スコープ外
 
 - 問い合わせフォーム、バックエンド、データベース
-- アクセス解析（Google Analytics 等）→ 従って Cookie 同意バナーも不要
+- ~~アクセス解析（Google Analytics 等）~~ → **2026-08-20 に方針変更し、GA4（測定 ID `G-QDCDTLGG50`）を全ページに導入**。Cookie 同意バナーは Cookiebot で導入（下記 §4.6 参照）
 - ブログ、ニュース、採用ページ
 - 多言語対応（日本語のみ）
 - ダークモード対応（後述 §6）
@@ -121,12 +121,15 @@ PHP 14年 / JavaScript・TypeScript 14年 / SQL 14年 / bash 14年 / AWS 6年 / 
 
 ### 4.6 プライバシーポリシー (`privacy-policy.html`)
 
-アクセス解析も Cookie も使わないため、記載は最小で足りる:
+GA4 の導入（2026-08-20）にともない、Cookie・アクセス解析の記載を実態に合わせて書き換えた。構成:
 
 - 取得する個人情報の範囲: メールでの問い合わせ時に受領する氏名・メールアドレス・問い合わせ内容のみ
 - 利用目的: 問い合わせへの回答
 - 第三者提供: 法令に基づく場合を除き行わない
-- Cookie・アクセス解析: 使用しない
+- Cookie・アクセス解析: **Google アナリティクス（GA4）を使用**。収集される情報の種類、Google のプライバシーポリシーへのリンク、Cookie 無効化とオプトアウト アドオンによる拒否方法を明記
+- **Cookie 同意バナーは Cookiebot（Usercentrics A/S・CBID `642f187f-9883-4865-abcd-74eedc5e815b`）で導入**（2026-08-20）。スクリプトは全ページの `<head>` 先頭（`<meta viewport>` の直後・他スクリプトより前）に配置
+- ブロッキングは **手動モード**。指定された Cookiebot タグは `async` 付き・`data-blockingmode` なしで、この形では自動ブロッキングが効かない（有効化には `async` を外して `data-blockingmode="auto"` を付ける必要がある／Cookiebot 公式サポート記事で確認）。よって **GA4 のタグ 2 本に `type="text/plain" data-cookieconsent="statistics"` を付与**し、同意取得後に Cookiebot が実行に切り替える構成とした
+- ⚠️ **実ブラウザでの同意前後の発火確認は未実施**（公開後に DevTools の Network で `googletagmanager.com` へのリクエストが同意前に出ないことを要確認）
 - GitHub Pages によるホスティングの都合で、アクセス元 IP 等がホスティング事業者側で記録されうる旨
 - 問い合わせ窓口
 
