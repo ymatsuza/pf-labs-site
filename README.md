@@ -7,7 +7,7 @@ PATHFINDER LABS合同会社 コーポレートサイト（https://pf-labs.org）
 - 問い合わせフォームは使わない（mailto 直リンクのみ）
 - アクセス解析は Google アナリティクス（GA4・測定 ID `G-QDCDTLGG50`）を全ページの `</head>` 直前に設置（2026-08-20 追加。当初の「解析なし」方針から変更）
 - Cookie 同意管理は Cookiebot（CBID `642f187f-9883-4865-abcd-74eedc5e815b`）。`<head>` 先頭（`<meta viewport>` 直後・他スクリプトより前）に配置する。順序を崩さないこと
-- 同意制御は **Google 同意モード v2**。Cookiebot タグの直後に `gtag('consent', 'default', {...})` を置き、`security_storage` 以外をすべて `denied` にする。gtag.js 自体は無条件に読み込み、同意後に Cookiebot が `consent update` を送って計測が有効になる
+- 同意制御は **Google 同意モード v2**。Cookiebot タグの直後に `gtag('consent', 'default', {...})` を置き、`security_storage` 以外をすべて `denied` にする。続けて `ads_data_redaction: true` / `url_passthrough: false` も宣言（Cookiebot 管理画面「実装 → Google同意モード（GCM）」の公式スニペット準拠）。gtag.js 自体は無条件に読み込み、同意後に Cookiebot が `consent update` を送って計測が有効になる
 - 同意モード関連のスクリプト（既定値ブロック・gtag.js・config）には `data-cookieconsent="ignore"` を付ける。付けないと Cookiebot がブロックして既定値の宣言自体が届かない
 - **順序を崩さないこと**: Cookiebot → 既定値ブロック → （他の head 要素）→ gtag.js。既定値が gtag.js より後になると同意前に計測が走る
 
