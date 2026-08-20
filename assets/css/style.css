@@ -167,6 +167,16 @@ main {
   margin-bottom: 32px;
 }
 
+.hero-tagline {
+  margin: 0 0 20px;
+  color: var(--accent);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.12em;
+  text-indent: 0.12em;
+}
+
 .hero h1 {
   margin: 0 0 20px;
   color: var(--accent);
@@ -488,6 +498,12 @@ p:last-child {
   .hero-logo {
     width: 170px;
     margin-bottom: 24px;
+  }
+
+  .hero-tagline {
+    font-size: 26px;
+    letter-spacing: 0.08em;
+    text-indent: 0.08em;
   }
 
   .hero h1 {
