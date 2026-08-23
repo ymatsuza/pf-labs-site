@@ -331,6 +331,20 @@ p:last-child {
   white-space: nowrap;
 }
 
+.data-table .cell-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.data-table .cell-list li + li {
+  margin-top: 8px;
+}
+
+.data-table .cell-list b {
+  font-weight: 600;
+}
+
 .table-scroll {
   overflow-x: auto;
 }
